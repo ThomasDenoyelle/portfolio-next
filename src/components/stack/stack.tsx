@@ -4,10 +4,11 @@ import {
     faDocker,
     faGithub, faGitlab, faHtml5, faJs,
     faLinux, faNodeJs,
-    faPhp, faReact, faSymfony,
+    faPhp, faReact, faSlack, faSymfony,
     faTailwindCss,
+    faTypescript
 } from "@fortawesome/free-brands-svg-icons";
-import { faCode, faCube, faDatabase, faTerminal,} from "@fortawesome/free-solid-svg-icons";
+import { faCode, faCube, faDatabase, faFire, faFireFlameCurved, faTerminal,} from "@fortawesome/free-solid-svg-icons";
 
 export default function Stack() {
     return(
@@ -27,9 +28,10 @@ export default function Stack() {
                         <StackCard faIcon={faHtml5} delay={100}>Html</StackCard>
                         <StackCard faIcon={faCss3} delay={200}>Css</StackCard>
                         <StackCard faIcon={faJs} delay={300}>Javascript</StackCard>
-                        <StackCard faIcon={faReact} delay={400}>React</StackCard>
-                        <StackCard faIcon={faBootstrap} delay={500}>Bootstrap</StackCard>
-                        <StackCard faIcon={faTailwindCss} delay={600}>Tailwind</StackCard>
+                        <StackCard faIcon={faTypescript} delay={400}>Typescript</StackCard>
+                        <StackCard faIcon={faReact} delay={500}>React / Next.js</StackCard>
+                        <StackCard faIcon={faBootstrap} delay={600}>Bootstrap</StackCard>
+                        <StackCard faIcon={faTailwindCss} delay={700}>Tailwind</StackCard>
                     </div>
                 </div>
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
@@ -37,9 +39,10 @@ export default function Stack() {
                         Back-End
                     </h1>
                     <div className="flex flex-wrap gap-2 py-3">
-                        <StackCard faIcon={faPhp} delay={200}>PHP</StackCard>
-                        <StackCard faIcon={faSymfony} delay={400}>Symfony</StackCard>
-                        <StackCard faIcon={faNodeJs} delay={600}>NodeJs</StackCard>
+                        <StackCard faIcon={faPhp} delay={100}>PHP</StackCard>
+                        <StackCard faIcon={faSymfony} delay={300}>Symfony</StackCard>
+                        <StackCard faIcon={faNodeJs} delay={500}>NodeJs</StackCard>
+                        <StackCard faIcon={faFire} delay={700}>Hono</StackCard>
                     </div>
                 </div>
             </div>
@@ -55,6 +58,7 @@ export default function Stack() {
                         <StackCard faIcon={faLinux} delay={400}>Linux</StackCard>
                         <StackCard faIcon={faCode} delay={500}>VsCode</StackCard>
                         <StackCard faIcon={faTerminal} delay={600}>PhpStorm</StackCard>
+                        <StackCard faIcon={faSlack} delay={700}>Slack</StackCard>
                     </div>
                 </div>
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
