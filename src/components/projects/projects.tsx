@@ -38,8 +38,8 @@ export default function Projects() {
                     <ProjectCard title="Colive" img="/projects/colive.png" link="https://github.com/ToMaTo1206/Colive.git">
                         Site de colocation entre étudiant
                     </ProjectCard>
-                    <ProjectCard title="Steam Game Crud" img="/projects/game_crud.png" link="https://github.com/ToMaTo1206/Colive.git">
-                        Site de colocation entre étudiant
+                    <ProjectCard title="Steam Game Crud" img="/projects/game_crud.png" link="https://github.com/ThomasDenoyelle/crud_game">
+                        Site consultation de jeux vidéo avec un CRUD
                     </ProjectCard>
                 </div>
             </div>
