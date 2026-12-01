@@ -17,7 +17,7 @@ export default function NavLinkIcon({ href, tooltip, faIcon}: NavLinkProps): JSX
         <li>
             <div className="tooltip tooltip-left tooltip-primary hover:bg-transparent hover:text-secondary-content hover:scale-90 transition-transform duration-300"
                  data-tip={tooltip}>
-                <Link href={href}>
+                <Link href={href} aria-label={tooltip}>
                     <FontAwesomeIcon icon={faIcon} size="2x" />
                 </Link>
             </div>
