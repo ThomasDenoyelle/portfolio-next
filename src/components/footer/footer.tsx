@@ -12,16 +12,16 @@ export default function Footer() {
                     Tous droits réservés.
                 </p>
             </aside>
-            <nav>
-                <h6 className="footer-title">Social</h6>
+            <nav aria-label="Réseaux sociaux">
+                <p className="footer-title">Social</p>
                 <div className="grid grid-flow-col gap-4">
-                    <a href="mailto:thom84.1206@gmail.com">
+                    <a href="mailto:thom84.1206@gmail.com" aria-label="M'envoyer un e-mail">
                         <FontAwesomeIcon icon={faEnvelope} size="lg" />
                     </a>
-                    <a href="https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/">
+                    <a href="https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn">
                         <FontAwesomeIcon icon={faLinkedin} size="lg" />
                     </a>
-                    <a href="https://github.com/ThomasDenoyelle">
+                    <a href="https://github.com/ThomasDenoyelle" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub">
                         <FontAwesomeIcon icon={faGithub} size="lg" />
                     </a>
                 </div>
