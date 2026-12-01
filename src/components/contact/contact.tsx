@@ -23,7 +23,7 @@ export default function Contact() {
                     <a href="https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn">
                         <FontAwesomeIcon icon={faLinkedin} className="text-4xl" />
                     </a>
-                    <a href="https://github.com/ToMaTo1206" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub">
+                    <a href="https://github.com/ThomasDenoyelle" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub">
                         <FontAwesomeIcon icon={faGithub} className="text-4xl" />
                     </a>
                 </div>
