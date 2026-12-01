@@ -14,12 +14,12 @@ export default function Header() {
                     <Image
                         src="/profil/td_logo.svg"
                         width={50}
-                        height={50}
-                        alt="Logo du site"
+                        height={16}
+                        alt="Thomas Denoyelle, retour en haut de page"
                     />
                 </a>
             </div>
-            <div className="navbar-end flex-1">
+            <nav aria-label="Navigation principale" className="navbar-end flex-1">
                 <ul className="menu menu-horizontal flex flex-nowrap md:hidden">
                     <NavLinkIcon href={"#parcours"} tooltip={"Parcours"} faIcon={faRoute} />
                     <NavLinkIcon href={"#projets"} tooltip={"Projets"} faIcon={faDiagramProject} />
@@ -32,7 +32,7 @@ export default function Header() {
                     <NavLink href={"#stack"}>Stack</NavLink>
                     <NavLink href={"#contact"}>Contact</NavLink>
                 </ul>
-            </div>
+            </nav>
         </header>
     )
 }
