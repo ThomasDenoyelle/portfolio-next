@@ -8,19 +8,16 @@ import Contact from "@/components/contact/contact";
 
 export default function Home() {
   return (
-      <main className="flex flex-col">
+      <>
           <Header/>
-          <Hero/>
-          <div className="divider px-10 scroll-mt-24 max-sm:py-10" id={"parcours"}>
-              <p className="text-4xl font-bold">
-                  Parcours
-              </p>
-          </div>
-          <Career/>
-          <Projects/>
-          <Stack/>
-          <Contact/>
+          <main className="flex flex-col">
+              <Hero/>
+              <Career/>
+              <Projects/>
+              <Stack/>
+              <Contact/>
+          </main>
           <Footer/>
-      </main>
+      </>
   );
 }
