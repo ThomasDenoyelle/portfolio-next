@@ -36,7 +36,7 @@ export default function Hero(){
                                 </Link>
                             </li>
                             <li className="p-2">
-                                <Link href="profil/CV_Denoyelle_Thomas.pdf" target="_blank" download className="badge badge-lg badge-soft badge-info text-primary hover:scale-95 transition-transform duration-300">
+                                <Link href="profil/CV_Thomas_Denoyelle.pdf" target="_blank" download className="badge badge-lg badge-soft badge-info text-primary hover:scale-95 transition-transform duration-300">
                                     <FontAwesomeIcon icon={faFileAlt} />
                                     Mon CV
                                 </Link>
