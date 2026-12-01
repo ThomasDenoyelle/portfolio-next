@@ -1,13 +1,10 @@
 import ProjectCard from "@/components/projects/project_card";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export default function Projects() {
     return (
-        <div className="flex flex-col min-h-screen justify-center items-center w-full px-10 pb-14 scroll-mt-24" id={"projets"}>
-            <div className="divider pb-10">
-                <p className="text-4xl font-bold text-wrap text-center">
-                    Projets Personnels
-                </p>
-            </div>
+        <section className="flex flex-col min-h-screen justify-center items-center w-full px-10 pb-14 scroll-mt-24 overflow-x-clip" id={"projets"} aria-labelledby="projets-perso-title">
+            <SectionTitle id="projets-perso-title" className="pb-10">Projets Personnels</SectionTitle>
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -15,7 +12,7 @@ export default function Projects() {
                         Site portfolio me présentant moi, mon parcours, mes réalisations et mes outils
                     </ProjectCard>
                     <ProjectCard title="FoodSaver" img="/projects/foodSaver.png" link="https://github.com/ThomasDenoyelle/symplynote-screen">
-                        Site web anti-gaspillage permettant de gérer son inventaire alimentaire et d'être alerté des aliments arrivant à expiration.
+                        Site web anti-gaspillage permettant de gérer son inventaire alimentaire et d’être alerté des aliments arrivant à expiration.
                     </ProjectCard>
                     <ProjectCard title="KanjiMori" img="/projects/kanjimori.png" link="https://github.com/ThomasDenoyelle/KanjiMori">
                         Application de révision des kanji japonais
@@ -27,11 +24,7 @@ export default function Projects() {
             </div>
 
 
-            <div className="divider py-10">
-                <p className="text-4xl font-bold text-wrap text-center">
-                    Projets Universitaires
-                </p>
-            </div>
+            <SectionTitle id="projets-univ-title" className="py-10">Projets Universitaires</SectionTitle>
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
@@ -43,6 +36,6 @@ export default function Projects() {
                     </ProjectCard>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }

@@ -1,4 +1,5 @@
 import StackCard from "@/components/stack/stack_card";
+import SectionTitle from "@/components/ui/SectionTitle";
 import {
     faBootstrap, faCss3,
     faDocker,
@@ -8,22 +9,18 @@ import {
     faTailwindCss,
     faTypescript
 } from "@fortawesome/free-brands-svg-icons";
-import { faCode, faCube, faDatabase, faFire, faFireFlameCurved, faTerminal,} from "@fortawesome/free-solid-svg-icons";
+import { faCode, faCube, faDatabase, faFire, faTerminal } from "@fortawesome/free-solid-svg-icons";
 
 export default function Stack() {
     return(
-        <div className="flex flex-col justify-center w-full px-10 py-5 pt-12 pb-14 scroll-mt-16" id={"stack"}>
-            <div className="divider pb-5">
-                <p className="text-4xl font-bold">
-                    Stack technique
-                </p>
-            </div>
+        <section className="flex flex-col justify-center w-full px-10 py-5 pt-12 pb-14 scroll-mt-16 overflow-x-clip" id={"stack"} aria-labelledby="stack-title">
+            <SectionTitle id="stack-title" className="pb-5">Stack technique</SectionTitle>
 
             <div className="grid grid-cols-1 md:grid-cols-2 py-6 gap-5 pt-16">
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
-                    <h1 className="text-2xl font-bold pt-2">
+                    <h3 className="text-2xl font-bold pt-2">
                         Front-End
-                    </h1>
+                    </h3>
                     <div className="flex flex-wrap gap-2 py-3">
                         <StackCard faIcon={faHtml5} delay={100}>Html</StackCard>
                         <StackCard faIcon={faCss3} delay={200}>Css</StackCard>
@@ -35,9 +32,9 @@ export default function Stack() {
                     </div>
                 </div>
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
-                    <h1 className="text-2xl font-bold pt-2">
+                    <h3 className="text-2xl font-bold pt-2">
                         Back-End
-                    </h1>
+                    </h3>
                     <div className="flex flex-wrap gap-2 py-3">
                         <StackCard faIcon={faPhp} delay={100}>PHP</StackCard>
                         <StackCard faIcon={faSymfony} delay={300}>Symfony</StackCard>
@@ -48,9 +45,9 @@ export default function Stack() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 py-6 gap-5">
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
-                    <h1 className="text-2xl font-bold pt-2">
+                    <h3 className="text-2xl font-bold pt-2">
                         Outils
-                    </h1>
+                    </h3>
                     <div className="flex flex-wrap gap-2 py-3">
                         <StackCard faIcon={faDocker} delay={100}>Docker</StackCard>
                         <StackCard faIcon={faGithub} delay={200}>Github</StackCard>
@@ -62,15 +59,15 @@ export default function Stack() {
                     </div>
                 </div>
                 <div className="card bg-base-100/70 shadow-2xl flex grow ps-5 rounded-md py-5 pb-10">
-                    <h1 className="text-2xl font-bold pt-2">
+                    <h3 className="text-2xl font-bold pt-2">
                         Base de données
-                    </h1>
+                    </h3>
                     <div className="flex flex-wrap gap-2 py-3">
                         <StackCard faIcon={faDatabase} delay={200}>MySQL / PostgreSQL</StackCard>
                         <StackCard faIcon={faCube} delay={600}>Doctrine</StackCard>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
     )
 }
