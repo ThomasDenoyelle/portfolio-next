@@ -11,7 +11,7 @@ export default function Hero(){
         <section className="hero min-h-screen scroll-mt-24" id="presentation" aria-labelledby="presentation-title">
             <div className="hero-content flex-col lg:flex-row-reverse">
                 <Image
-                    src="/profil/hero.png"
+                    src="/profil/hero.webp"
                     width={500}
                     height={500}
                     preload

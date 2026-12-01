@@ -8,16 +8,16 @@ export default function Projects() {
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <ProjectCard title="Portfolio" img="/projects/portfolio-screen.png" link="https://github.com/ThomasDenoyelle/portfolio-next">
+                    <ProjectCard title="Portfolio" img="/projects/portfolio-screen.webp" link="https://github.com/ThomasDenoyelle/portfolio-next">
                         Site portfolio me présentant moi, mon parcours, mes réalisations et mes outils
                     </ProjectCard>
-                    <ProjectCard title="FoodSaver" img="/projects/foodSaver.png" link="https://github.com/ThomasDenoyelle/symfony-food">
+                    <ProjectCard title="FoodSaver" img="/projects/foodSaver.webp" link="https://github.com/ThomasDenoyelle/symfony-food">
                         Site web anti-gaspillage permettant de gérer son inventaire alimentaire et d’être alerté des aliments arrivant à expiration.
                     </ProjectCard>
-                    <ProjectCard title="KanjiMori" img="/projects/kanjimori.png" link="https://github.com/ThomasDenoyelle/KanjiMori">
+                    <ProjectCard title="KanjiMori" img="/projects/kanjimori.webp" link="https://github.com/ThomasDenoyelle/KanjiMori">
                         Application de révision des kanji japonais
                     </ProjectCard>
-                    <ProjectCard title="KanjiMori Mobile" img="/projects/kanjimori_mobile.png" link="https://github.com/ThomasDenoyelle/kanjimori_mobile">
+                    <ProjectCard title="KanjiMori Mobile" img="/projects/kanjimori_mobile.webp" link="https://github.com/ThomasDenoyelle/kanjimori_mobile">
                         Application mobile de révision des kanji japonais
                     </ProjectCard>
                 </div>
@@ -28,10 +28,10 @@ export default function Projects() {
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <ProjectCard title="Colive" img="/projects/colive.png" link="https://github.com/ThomasDenoyelle/Colive">
+                    <ProjectCard title="Colive" img="/projects/colive.webp" link="https://github.com/ThomasDenoyelle/Colive">
                         Site de colocation entre étudiant
                     </ProjectCard>
-                    <ProjectCard title="Steam Game Crud" img="/projects/game_crud.png" link="https://github.com/ThomasDenoyelle/crud_game">
+                    <ProjectCard title="Steam Game Crud" img="/projects/game_crud.webp" link="https://github.com/ThomasDenoyelle/crud_game">
                         Site consultation de jeux vidéo avec un CRUD
                     </ProjectCard>
                 </div>
