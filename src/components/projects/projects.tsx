@@ -1,5 +1,6 @@
 import ProjectCard from "@/components/projects/project_card";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { personalProjects, universityProjects } from "@/data/projects";
 
 export default function Projects() {
     return (
@@ -8,18 +9,9 @@ export default function Projects() {
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <ProjectCard title="Portfolio" img="/projects/portfolio-screen.webp" link="https://github.com/ThomasDenoyelle/portfolio-next">
-                        Site portfolio me présentant moi, mon parcours, mes réalisations et mes outils
-                    </ProjectCard>
-                    <ProjectCard title="FoodSaver" img="/projects/foodSaver.webp" link="https://github.com/ThomasDenoyelle/symfony-food">
-                        Site web anti-gaspillage permettant de gérer son inventaire alimentaire et d’être alerté des aliments arrivant à expiration.
-                    </ProjectCard>
-                    <ProjectCard title="KanjiMori" img="/projects/kanjimori.webp" link="https://github.com/ThomasDenoyelle/KanjiMori">
-                        Application de révision des kanji japonais
-                    </ProjectCard>
-                    <ProjectCard title="KanjiMori Mobile" img="/projects/kanjimori_mobile.webp" link="https://github.com/ThomasDenoyelle/kanjimori_mobile">
-                        Application mobile de révision des kanji japonais
-                    </ProjectCard>
+                    {personalProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} />
+                    ))}
                 </div>
             </div>
 
@@ -28,12 +20,9 @@ export default function Projects() {
 
             <div className="w-full max-w-6xl py-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                    <ProjectCard title="Colive" img="/projects/colive.webp" link="https://github.com/ThomasDenoyelle/Colive">
-                        Site de colocation entre étudiant
-                    </ProjectCard>
-                    <ProjectCard title="Steam Game Crud" img="/projects/game_crud.webp" link="https://github.com/ThomasDenoyelle/crud_game">
-                        Site consultation de jeux vidéo avec un CRUD
-                    </ProjectCard>
+                    {universityProjects.map((project) => (
+                        <ProjectCard key={project.title} project={project} />
+                    ))}
                 </div>
             </div>
         </section>
