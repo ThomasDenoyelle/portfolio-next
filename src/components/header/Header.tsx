@@ -1,7 +1,7 @@
-import Image from "next/image"
 import {faContactCard, faCubes, faDiagramProject, faHeart, faRoute} from "@fortawesome/free-solid-svg-icons"
 import NavLinkIcon from "@/components/header/NavLinkIcon";
 import NavLink from "@/components/header/NavLink";
+import Logo from "@/components/logo";
 import ThemeToggle from "@/components/header/ThemeToggle";
 
 /**
@@ -11,21 +11,8 @@ export default function Header() {
     return (
         <header className="navbar bg-secondary/85 backdrop-blur-md z-50 shadow-xl md:px-12 sticky top-0">
             <div className="navbar-start w-auto flex-none">
-                <a href="#presentation" className="hover:opacity-80 transition-opacity">
-                    <Image
-                        src="/profil/td_logo.svg"
-                        width={50}
-                        height={16}
-                        alt="Thomas Denoyelle, retour en haut de page"
-                        className="hidden dark:block"
-                    />
-                    <Image
-                        src="/profil/td_logo_light.svg"
-                        width={50}
-                        height={16}
-                        alt="Thomas Denoyelle, retour en haut de page"
-                        className="dark:hidden"
-                    />
+                <a href="#presentation" aria-label="Thomas Denoyelle, retour en haut de page" className="text-base-content hover:opacity-80 transition-opacity">
+                    <Logo className="h-4 w-auto" />
                 </a>
             </div>
             <nav aria-label="Navigation principale" className="navbar-end flex-1">
