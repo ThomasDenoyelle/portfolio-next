@@ -27,13 +27,15 @@ export default function RaceList({ races }: RaceListProps) {
                         <span className="flex flex-wrap items-center gap-x-2 gap-y-1 max-sm:col-span-2">
                             <span className="font-bold">{race.name}</span>
                             {race.city && <span className="text-base-content/60">{race.city}</span>}
-                            {race.isRecord && <span className="badge badge-sm badge-primary whitespace-nowrap">Record perso</span>}
                         </span>
                         <span className="badge badge-soft badge-info border-line-accent text-primary whitespace-nowrap max-sm:hidden">{race.distance}</span>
                         <span className="font-poppins font-bold tabular-nums text-primary text-right max-sm:row-start-1 max-sm:col-start-2">
                             <span className="sm:hidden font-normal text-base-content/60">{race.distance} · </span>
                             {race.time}
                         </span>
+                        {race.isRecord && (
+                            <span className="badge badge-sm badge-primary whitespace-nowrap justify-self-end col-span-2 sm:col-start-3">Record perso</span>
+                        )}
                     </li>
                 ))}
             </ol>
