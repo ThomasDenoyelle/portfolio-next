@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio – Thomas Denoyelle
 
-## Getting Started
+[![CI](https://github.com/ThomasDenoyelle/portfolio-next/actions/workflows/ci.yml/badge.svg)](https://github.com/ThomasDenoyelle/portfolio-next/actions/workflows/ci.yml)
 
-First, run the development server:
+Portfolio personnel de Thomas Denoyelle, étudiant en 3ᵉ année de BUT Informatique à l'IUT de Reims.
+Il présente mon parcours, mes projets et ma stack technique, et permet de télécharger mon CV.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Site en ligne : [thomasdenoyelle.dev](https://thomasdenoyelle.dev)**
+
+![Aperçu du portfolio](public/projects/portfolio-screen.webp)
+
+## Stack
+
+| Domaine | Outils |
+|---|---|
+| Framework | Next.js 16 (App Router), React 19 |
+| Langage | TypeScript (mode strict) |
+| Style | Tailwind CSS v4, DaisyUI 5 |
+| Icônes | FontAwesome, logos Simple Icons / Devicon intégrés en `IconDefinition` |
+| Qualité | ESLint (`eslint-config-next`), CI GitHub Actions |
+| Déploiement | Vercel |
+| Dev local | Docker / Docker Compose |
+
+## Fonctionnalités
+
+- Page unique : présentation, parcours, projets, stack technique, contact.
+- Cartes projets : description et badges de stack au survol sur ordinateur, à l'appui sur mobile, au focus au clavier.
+- Stack technique avec deux niveaux : maîtrisé / en apprentissage.
+- Métadonnées SEO, image Open Graph générée, `sitemap.xml` et `robots.txt`.
+- Adresse e-mail absente du HTML (assemblée au clic) avec bouton « copier ».
+
+## Architecture
+
+```
+src/
+├── app/                  # App Router : layout, page, métadonnées, OG image, sitemap, robots
+├── components/
+│   ├── career/           # Parcours (timeline)
+│   ├── contact/          # Section contact et boutons e-mail
+│   ├── footer/
+│   ├── header/           # Navigation (texte sur desktop, icônes sur mobile)
+│   ├── hero/             # Présentation et lien vers le CV
+│   ├── projects/         # Grille et cartes projets
+│   ├── stack/            # Stack technique et icônes de marque
+│   └── ui/               # Composants partagés (SectionTitle)
+└── data/                 # Données typées : projets et stack
+public/
+├── profil/               # Photo, logo, CV
+└── projects/             # Captures d'écran (WebP)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Choix techniques
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Données séparées de l'affichage** : les projets et la stack sont décrits dans `src/data/` avec des types TypeScript, puis rendus avec `.map()`. Ajouter un projet ne demande pas de toucher au JSX, et un champ oublié est signalé à la compilation.
+- **Server Components par défaut** : seuls les composants qui ont besoin d'état ou du navigateur (animations à l'apparition, bascule des cartes projets, copie de l'e-mail) sont des Client Components.
+- **Images optimisées** : sources en WebP redimensionnées à la taille réellement affichée (×2 pour les écrans haute densité), servies par `next/image`.
+- **Accessibilité** : navigation complète au clavier, `aria-expanded` sur les cartes projets, textes réservés aux lecteurs d'écran, animations désactivées avec `prefers-reduced-motion`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Lancer le projet
 
-## Learn More
+Avec Node.js 22 :
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm ci
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Avec Docker :
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+docker compose up --build
+```
 
-## Deploy on Vercel
+Le site est alors disponible sur [http://localhost:3000](http://localhost:3000).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Commande | Rôle |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Build de production |
+| `npm run start` | Sert le build de production |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Vérification des types |
+
+## Intégration continue
+
+À chaque push sur `main` et à chaque pull request, GitHub Actions vérifie les types, lance ESLint puis le build de production (`.github/workflows/ci.yml`).
+
+## Contact
+
+- GitHub : [ThomasDenoyelle](https://github.com/ThomasDenoyelle)
+- LinkedIn : [Thomas Denoyelle](https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/)
