@@ -3,6 +3,9 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import type { CvItem } from "@/data/cv";
 import CvDetailsModal from "@/components/cv/cv_details_modal";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/get_dictionary";
+
 
 type CvModalContextValue = {
     open: (item: CvItem) => void;
@@ -16,7 +19,13 @@ export function useCvModal(): CvModalContextValue {
     return context
 }
 
-export default function CvModalProvider({ children }: { children: ReactNode }) {
+type CvModalProviderProps = {
+    locale: Locale;
+    labels: Pick<Dictionary["cv"], "close" | "keywords">;
+    children: ReactNode;
+}
+
+export default function CvModalProvider({ locale, labels, children }: CvModalProviderProps) {
     const dialogRef = useRef<HTMLDialogElement>(null)
     const [selected, setSelected] = useState<CvItem | null>(null)
 
@@ -28,7 +37,7 @@ export default function CvModalProvider({ children }: { children: ReactNode }) {
     return (
         <CvModalContext value={{ open }}>
             {children}
-            <CvDetailsModal ref={dialogRef} item={selected} />
+            <CvDetailsModal ref={dialogRef} item={selected} locale={locale} labels={labels} />
         </CvModalContext>
     )
 }
