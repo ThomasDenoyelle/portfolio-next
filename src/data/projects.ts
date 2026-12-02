@@ -2,6 +2,7 @@ export type Project = {
     title: string;
     img: string;
     link: string;
+    demo?: string;
     description: string;
     stack: readonly string[];
     details: ProjectDetails;
@@ -18,6 +19,7 @@ export const personalProjects: readonly Project[] = [
         title: "KanjiMori",
         img: "/projects/kanjimori.webp",
         link: "https://github.com/ThomasDenoyelle/KanjiMori",
+        demo: "https://kanjimori.freeboxos.fr/",
         description: "Application de révision des kanji japonais",
         stack: ["Symfony 8", "API Platform", "Hono", "Kuromoji.js", "PostgreSQL", "Tailwind CSS", "DaisyUI", "PWA", "Docker"],
         details: {
