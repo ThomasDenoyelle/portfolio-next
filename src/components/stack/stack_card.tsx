@@ -8,8 +8,9 @@ type StackProps = {
     faIcon: IconDefinition;
     children?: React.ReactNode;
     delay?: number;
+    learning?: boolean;
 }
-export default function StackCard({ children, faIcon, delay = 0 }: StackProps) {
+export default function StackCard({ children, faIcon, delay = 0, learning = false }: StackProps) {
     const ref = useRef<HTMLDivElement>(null)
     const [visible, setVisible] = useState(false)
 
@@ -34,11 +35,14 @@ export default function StackCard({ children, faIcon, delay = 0 }: StackProps) {
     return(
         <div ref={ref}
             style={{ transitionDelay: `${delay}ms` }}
-            className={`badge badge-soft badge-info border-primary/80 text-primary transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-x-0 ${
+            className={`badge ${
+                learning ? "badge-outline border-dashed border-base-content/40 text-base-content/70" : "badge-soft badge-info border-primary/80 text-primary"
+            } transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-x-0 ${
                 visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"
             }`}>
             <FontAwesomeIcon icon={faIcon} />
             {children}
+            {learning && <span className="sr-only"> (en apprentissage)</span>}
         </div>
         )
 }
