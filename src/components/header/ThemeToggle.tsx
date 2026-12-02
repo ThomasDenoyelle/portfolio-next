@@ -2,6 +2,7 @@
 
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
+import type { Dictionary } from "@/i18n/get_dictionary";
 
 const DARK = "portfolio"
 const LIGHT = "portfolio-light"
@@ -16,7 +17,11 @@ function toggleTheme() {
     } catch {}
 }
 
-export default function ThemeToggle() {
+type ThemeToggleProps = {
+    labels: Dictionary["theme"];
+}
+
+export default function ThemeToggle({ labels }: ThemeToggleProps) {
     return (
         <button type="button" onClick={toggleTheme} className="btn btn-ghost btn-circle max-md:btn-sm text-xl">
             <span aria-hidden="true" className="dark:hidden">
@@ -25,8 +30,8 @@ export default function ThemeToggle() {
             <span aria-hidden="true" className="hidden dark:inline">
                 <FontAwesomeIcon icon={faSun} />
             </span>
-            <span className="sr-only dark:hidden">Passer au thème sombre</span>
-            <span className="sr-only hidden dark:inline">Passer au thème clair</span>
+            <span className="sr-only dark:hidden">{labels.toDark}</span>
+            <span className="sr-only hidden dark:inline">{labels.toLight}</span>
         </button>
     )
 }
