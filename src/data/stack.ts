@@ -11,6 +11,7 @@ import {
     faTypescript
 } from "@fortawesome/free-brands-svg-icons";
 import { faDatabase, faSpider, faTable } from "@fortawesome/free-solid-svg-icons";
+import type { Localized } from "@/i18n/config";
 import { faDaisyui, faDart, faDoctrine, faHono, faPhpstorm, faVscode } from "@/components/stack/brand_icons";
 
 export type StackItem = {
@@ -20,13 +21,13 @@ export type StackItem = {
 }
 
 export type StackCategory = {
-    title: string;
+    title: Localized;
     items: readonly StackItem[];
 }
 
 export const stackCategories: readonly StackCategory[] = [
     {
-        title: "Front-End",
+        title: { fr: "Front-End", en: "Front-End" },
         items: [
             { name: "HTML", icon: faHtml5 },
             { name: "CSS", icon: faCss3 },
@@ -43,7 +44,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: "Back-End",
+        title: { fr: "Back-End", en: "Back-End" },
         items: [
             { name: "PHP", icon: faPhp },
             { name: "Symfony", icon: faSymfony },
@@ -54,7 +55,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: "Outils",
+        title: { fr: "Outils", en: "Tools" },
         items: [
             { name: "Docker", icon: faDocker },
             { name: "GitHub", icon: faGithub },
@@ -66,7 +67,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: "Base de données",
+        title: { fr: "Base de données", en: "Databases" },
         items: [
             { name: "SQL", icon: faTable },
             { name: "MySQL / PostgreSQL", icon: faDatabase },
