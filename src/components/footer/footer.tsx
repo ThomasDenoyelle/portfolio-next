@@ -1,29 +1,12 @@
-import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
-import { MailButton } from "@/components/contact/email_buttons";
+import LegalNotice from "@/components/footer/legal_notice";
 
 export default function Footer() {
     return (
-        <footer className="footer sm:footer-horizontal bg-base-300 text-base-content p-10">
-            <aside>
-                <p>
-                    © {new Date().getFullYear()} Thomas Denoyelle
-                    <br/>
-                    Tous droits réservés.
-                </p>
-            </aside>
-            <nav aria-label="Réseaux sociaux">
-                <p className="footer-title">Social</p>
-                <div className="grid grid-flow-col gap-4">
-                    <MailButton className="text-lg" />
-                    <a href="https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn">
-                        <FontAwesomeIcon icon={faLinkedin} size="lg" />
-                    </a>
-                    <a href="https://github.com/ThomasDenoyelle" target="_blank" rel="noopener noreferrer" aria-label="Mon profil GitHub">
-                        <FontAwesomeIcon icon={faGithub} size="lg" />
-                    </a>
-                </div>
-            </nav>
+        <footer className="bg-base-300 text-base-content border-t border-line">
+            <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-3 px-6 py-6 text-sm sm:flex-row">
+                <p>© {new Date().getFullYear()} Thomas Denoyelle. Tous droits réservés.</p>
+                <LegalNotice />
+            </div>
         </footer>
     )
 }
