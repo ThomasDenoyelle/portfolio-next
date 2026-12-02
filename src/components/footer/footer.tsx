@@ -4,7 +4,7 @@ import { MailButton } from "@/components/contact/email_buttons";
 
 export default function Footer() {
     return (
-        <footer className="footer sm:footer-horizontal bg-base-300 text-neutral-content p-10">
+        <footer className="footer sm:footer-horizontal bg-base-300 text-base-content p-10">
             <aside>
                 <p>
                     © {new Date().getFullYear()} Thomas Denoyelle

@@ -29,7 +29,7 @@ export default function ProjectDetails({ project, ref }: ProjectDetailsProps) {
                 {project && (
                     <>
                         {project.details.role && (
-                            <p className="badge badge-soft badge-info border-primary/80 text-primary">{project.details.role}</p>
+                            <p className="badge badge-soft badge-info border-line-accent text-primary">{project.details.role}</p>
                         )}
 
                         <p className="text-lg">{project.details.summary}</p>
@@ -50,7 +50,7 @@ export default function ProjectDetails({ project, ref }: ProjectDetailsProps) {
                                 <h3 id="project-details-stack" className="font-poppins text-xl font-bold pb-2">Stack</h3>
                                 <ul className="flex flex-wrap gap-2">
                                     {project.stack.map((tech) => (
-                                        <li key={tech} className="badge badge-soft badge-info border-primary/80 text-primary">{tech}</li>
+                                        <li key={tech} className="badge badge-soft badge-info border-line-accent text-primary">{tech}</li>
                                     ))}
                                 </ul>
                             </section>

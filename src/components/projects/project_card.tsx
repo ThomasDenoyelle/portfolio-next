@@ -56,7 +56,7 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                     En savoir plus<span className="sr-only"> sur {title}</span>
                 </button>
             </div>
-            <div data-open={open} className="group relative w-full border-t border-primary/10">
+            <div data-open={open} className="group relative w-full border-t border-line">
                 <div className="relative aspect-[1600/1047] overflow-hidden">
                     <Image
                         src={img}
@@ -86,7 +86,7 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                         {stack.length > 0 && (
                             <ul aria-label={`Technologies utilisées pour ${title}`} className="flex flex-wrap gap-2">
                                 {stack.map((tech) => (
-                                    <li key={tech} className="badge badge-sm sm:badge-md border-white/30 bg-white/10 text-white">
+                                    <li key={tech} className="badge badge-sm sm:badge-md border-line-strong bg-white/10 text-white">
                                         {tech}
                                     </li>
                                 ))}

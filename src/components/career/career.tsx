@@ -14,19 +14,19 @@ export default function Career(){
 
                     return (
                         <li key={step.title} className="flex-1">
-                            {!isFirst && <hr className="bg-base-content/30"/>}
+                            {!isFirst && <hr className="bg-line-strong"/>}
                             <div className={`${boxOnStart ? "timeline-end" : "timeline-start"} text-xl`}>{step.period}</div>
                             <div className="timeline-middle">
                                 <div aria-hidden="true" className="status status-primary status-xl"></div>
                             </div>
-                            <div className={`${boxOnStart ? "timeline-start" : "timeline-end"} timeline-box text-center max-w-xs`}>
+                            <div className={`${boxOnStart ? "timeline-start" : "timeline-end"} timeline-box border-line text-center max-w-xs`}>
                                 <h3 className="sm:text-xl text-lg font-poppins font-bold py-2">{step.title}</h3>
                                 <p className="text-base py-1">{step.place}</p>
                                 {step.description && (
                                     <p className="text-sm text-base-content/70 pt-1 pb-2">{step.description}</p>
                                 )}
                             </div>
-                            {!isLast && <hr className="bg-base-content/30"/>}
+                            {!isLast && <hr className="bg-line-strong"/>}
                         </li>
                     )
                 })}

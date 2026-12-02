@@ -7,8 +7,8 @@ export default function Stack() {
         <section className="flex flex-col justify-center w-full px-10 py-5 pt-12 pb-14 scroll-mt-16 overflow-x-clip" id={"stack"} aria-labelledby="stack-title">
             <SectionTitle id="stack-title" className="pb-5">Stack technique</SectionTitle>
             <div className="flex flex-wrap justify-center gap-4 pt-4 text-sm">
-                <span className="badge badge-soft badge-info border-primary/80 text-primary">Maîtrisé</span>
-                <span className="badge badge-outline border-dashed border-base-content/40 text-base-content/70">En apprentissage</span>
+                <span className="badge badge-soft badge-info border-line-accent text-primary">Maîtrisé</span>
+                <span className="badge badge-outline border-dashed border-line-strong text-base-content/70">En apprentissage</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-5 gap-y-10 pt-16 pb-6">

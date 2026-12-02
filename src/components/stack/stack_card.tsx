@@ -36,7 +36,7 @@ export default function StackCard({ children, faIcon, delay = 0, learning = fals
         <div ref={ref}
             style={{ transitionDelay: `${delay}ms` }}
             className={`badge ${
-                learning ? "badge-outline border-dashed border-base-content/40 text-base-content/70" : "badge-soft badge-info border-primary/80 text-primary"
+                learning ? "badge-outline border-dashed border-line-strong text-base-content/70" : "badge-soft badge-info border-line-accent text-primary"
             } transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-x-0 ${
                 visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"
             }`}>
