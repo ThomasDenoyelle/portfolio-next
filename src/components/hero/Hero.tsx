@@ -25,9 +25,6 @@ export default function Hero(){
                         Passionné par le développement web, je suis en 3ᵉ année de BUT Informatique à l’IUT de Reims.
                         J’aime concevoir des applications complètes, du back-end Symfony à l’interface.
                     </p>
-                    <p className="pt-4 text-lg text-base-content/70">
-                        En dehors du code : course à pied, vélo et plein d’autres sports.
-                    </p>
 
                     <p className="mt-10 inline-flex items-center gap-3 rounded-box border border-success/40 bg-success/10 px-4 py-2 text-lg text-left">
                         <span aria-hidden="true" className="status status-success status-lg animate-pulse motion-reduce:animate-none"></span>
