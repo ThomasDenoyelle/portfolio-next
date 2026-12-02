@@ -46,9 +46,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e131f",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#0e131f" },
+    { media: "(prefers-color-scheme: light)", color: "#eef1f6" },
+  ],
+  colorScheme: "light dark",
 };
+
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="portfolio"||t==="portfolio-light")document.documentElement.dataset.theme=t}catch(e){}`
 
 export default function RootLayout({
     children,
@@ -58,9 +63,12 @@ export default function RootLayout({
   return (
       <html
           lang="fr"
-          data-theme="portfolio"
+          suppressHydrationWarning
           className={`${nunito.variable} ${poppins.variable} h-full antialiased scroll-smooth`}
       >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`font-nunito font-semibold min-h-full flex flex-col`}>
       {children}
       </body>
