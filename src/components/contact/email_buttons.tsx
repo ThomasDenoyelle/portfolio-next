@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faCopy, faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import type { Dictionary } from "@/i18n/get_dictionary";
 
 const user = "thom84.1206"
 const domain = "gmail.com"
@@ -13,14 +14,15 @@ function getEmail() {
 
 type MailButtonProps = {
     className?: string;
+    label: string;
 }
 
-export function MailButton({ className = "" }: MailButtonProps) {
+export function MailButton({ className = "", label }: MailButtonProps) {
     return (
         <button
             type="button"
             onClick={() => { window.location.href = `mailto:${getEmail()}` }}
-            aria-label="M'envoyer un e-mail"
+            aria-label={label}
             className={`cursor-pointer ${className}`}
         >
             <FontAwesomeIcon icon={faEnvelope} />
@@ -28,7 +30,11 @@ export function MailButton({ className = "" }: MailButtonProps) {
     )
 }
 
-export function CopyEmailButton() {
+type CopyEmailButtonProps = {
+    labels: Pick<Dictionary["contact"], "copyEmail" | "copied" | "copyError">;
+}
+
+export function CopyEmailButton({ labels }: CopyEmailButtonProps) {
     const [status, setStatus] = useState<"idle" | "copied" | "error">("idle")
 
     async function copy() {
@@ -45,7 +51,7 @@ export function CopyEmailButton() {
         <button type="button" onClick={copy} className="btn btn-soft btn-primary btn-sm">
             <FontAwesomeIcon icon={status === "copied" ? faCheck : faCopy} />
             <span aria-live="polite">
-                {status === "copied" ? "Adresse copiée !" : status === "error" ? "Copie impossible" : "Copier mon adresse e-mail"}
+                {status === "copied" ? labels.copied : status === "error" ? labels.copyError : labels.copyEmail}
             </span>
         </button>
     )
