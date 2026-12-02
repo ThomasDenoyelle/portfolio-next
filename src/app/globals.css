@@ -88,6 +88,11 @@
   --color-line: color-mix(in oklab, var(--color-base-content) 10%, transparent);
   --color-line-strong: color-mix(in oklab, var(--color-base-content) 40%, transparent);
   --color-line-accent: color-mix(in oklab, var(--color-primary) 80%, transparent);
+
+  --color-cv-dark: #365451;
+  --color-cv-side: #648b87;
+  --color-cv-paper: #faf7f2;
+  --color-cv-light: #fff6ed;
 }
 
 @custom-variant dark {
@@ -99,6 +104,11 @@
       @slot;
     }
   }
+}
+
+@page {
+  size: A4;
+  margin: 0;
 }
 
 body {
