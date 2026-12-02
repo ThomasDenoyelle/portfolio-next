@@ -9,8 +9,9 @@ type StackProps = {
     children?: React.ReactNode;
     delay?: number;
     learning?: boolean;
+    learningLabel?: string;
 }
-export default function StackCard({ children, faIcon, delay = 0, learning = false }: StackProps) {
+export default function StackCard({ children, faIcon, delay = 0, learning = false, learningLabel = "" }: StackProps) {
     const ref = useRef<HTMLDivElement>(null)
     const [visible, setVisible] = useState(false)
 
@@ -42,7 +43,7 @@ export default function StackCard({ children, faIcon, delay = 0, learning = fals
             }`}>
             <FontAwesomeIcon icon={faIcon} />
             {children}
-            {learning && <span className="sr-only"> (en apprentissage)</span>}
+            {learning && <span className="sr-only"> {learningLabel}</span>}
         </div>
         )
 }
