@@ -3,17 +3,21 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/get_dictionary";
 
 const linkClass = "pointer-events-none inline-block text-lg sm:text-xl font-bold text-white underline-offset-4 hover:underline focus-visible:underline group-hover:pointer-events-auto group-has-focus-visible:pointer-events-auto group-data-[open=true]:pointer-events-auto"
 
 type ProjectCardProps = {
     project: Project;
+    locale: Locale;
+    labels: Dictionary["projects"];
     onOpenDetails: () => void;
     delay?: number;
 }
 
-export default function ProjectCard({project, onOpenDetails, delay = 0}: ProjectCardProps) {
-    const {title, img, link, demo, description, stack} = project
+export default function ProjectCard({project, locale, labels, onOpenDetails, delay = 0}: ProjectCardProps) {
+    const {title, img, link, linkLabel, links = [], demo, description, stack} = project
     const ref = useRef<HTMLDivElement>(null)
     const [visible, setVisible] = useState(false)
     const [open, setOpen] = useState(false)
@@ -53,14 +57,14 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                     aria-haspopup="dialog"
                     className="btn btn-outline btn-primary btn-sm"
                 >
-                    En savoir plus<span className="sr-only"> sur {title}</span>
+                    {labels.learnMore}<span className="sr-only"> {labels.about} {title}</span>
                 </button>
             </div>
             <div data-open={open} className="group relative w-full border-t border-line">
                 <div className="relative aspect-[1600/1047] overflow-hidden">
                     <Image
                         src={img}
-                        alt={`Capture d'écran du projet ${title}`}
+                        alt={`${labels.screenshotAlt} ${title}`}
                         fill
                         sizes="(min-width: 1152px) 540px, (min-width: 768px) 45vw, 90vw"
                         className="object-contain transition-transform duration-500 group-hover:scale-105 group-data-[open=true]:scale-105"
@@ -73,7 +77,7 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                     aria-controls={detailsId}
                     className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
                 >
-                    <span className="sr-only">{open ? "Masquer" : "Afficher"} la description de {title}</span>
+                    <span className="sr-only">{open ? labels.hideDescription : labels.showDescription} {title}</span>
                 </button>
                 <div
                     id={detailsId}
@@ -82,9 +86,9 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                     <div
                         className="mt-auto translate-y-4 space-y-3 transition-transform duration-300 group-hover:translate-y-0 group-has-focus-visible:translate-y-0 group-data-[open=true]:translate-y-0"
                     >
-                        <p className="text-sm sm:text-base text-white">{description}</p>
+                        <p className="text-sm sm:text-base text-white">{description[locale]}</p>
                         {stack.length > 0 && (
-                            <ul aria-label={`Technologies utilisées pour ${title}`} className="flex flex-wrap gap-2">
+                            <ul aria-label={`${labels.technologiesFor} ${title}`} className="flex flex-wrap gap-2">
                                 {stack.map((tech) => (
                                     <li key={tech} className="badge badge-sm sm:badge-md border-line-strong bg-white/10 text-white">
                                         {tech}
@@ -95,12 +99,17 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                         <div className="flex flex-wrap gap-x-6 gap-y-2">
                             {demo && (
                                 <a href={demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                                    Voir le site<span className="sr-only"> : {title}</span>
+                                    {labels.visitSite}<span className="sr-only"> : {title}</span>
                                 </a>
                             )}
                             <a href={link} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                                Voir sur GitHub<span className="sr-only"> : {title}</span>
+                                {linkLabel?.[locale] ?? labels.viewOnGithub}<span className="sr-only"> : {title}</span>
                             </a>
+                            {links.map((extra) => (
+                                <a key={extra.href} href={extra.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                    {extra.label[locale]}<span className="sr-only"> : {title}</span>
+                                </a>
+                            ))}
                         </div>
                     </div>
                 </div>
