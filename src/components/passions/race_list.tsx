@@ -4,15 +4,19 @@ import { useId, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronDown } from "@fortawesome/free-solid-svg-icons";
 import type { Race } from "@/data/passions";
+import { dateLocales, type Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/get_dictionary";
 
 const VISIBLE_COUNT = 3
-const dateFormat = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
 
 type RaceListProps = {
     races: readonly (Race & { isRecord: boolean })[];
+    locale: Locale;
+    labels: Dictionary["passions"];
 }
 
-export default function RaceList({ races }: RaceListProps) {
+export default function RaceList({ races, locale, labels }: RaceListProps) {
+    const dateFormat = new Intl.DateTimeFormat(dateLocales[locale], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
     const [expanded, setExpanded] = useState(false)
     const listId = useId()
     const hiddenCount = races.length - VISIBLE_COUNT
@@ -28,13 +32,13 @@ export default function RaceList({ races }: RaceListProps) {
                             <span className="font-bold">{race.name}</span>
                             {race.city && <span className="text-base-content/60">{race.city}</span>}
                         </span>
-                        <span className="badge badge-soft badge-info border-line-accent text-primary whitespace-nowrap max-sm:hidden">{race.distance}</span>
+                        <span className="badge badge-soft badge-info border-line-accent text-primary whitespace-nowrap max-sm:hidden">{race.distance[locale]}</span>
                         <span className="font-poppins font-bold tabular-nums text-primary text-right max-sm:row-start-1 max-sm:col-start-2">
-                            <span className="sm:hidden font-normal text-base-content/60">{race.distance} · </span>
+                            <span className="sm:hidden font-normal text-base-content/60">{race.distance[locale]} · </span>
                             {race.time}
                         </span>
                         {race.isRecord && (
-                            <span className="badge badge-sm badge-primary whitespace-nowrap justify-self-end col-span-2 sm:col-start-3">Record perso</span>
+                            <span className="badge badge-sm badge-primary whitespace-nowrap justify-self-end col-span-2 sm:col-start-3">{labels.personalBest}</span>
                         )}
                     </li>
                 ))}
@@ -47,7 +51,7 @@ export default function RaceList({ races }: RaceListProps) {
                     aria-controls={listId}
                     className="btn btn-ghost btn-sm"
                 >
-                    {expanded ? "Voir moins" : `Voir plus (${hiddenCount})`}
+                    {expanded ? labels.showLess : `${labels.showMore} (${hiddenCount})`}
                     <FontAwesomeIcon icon={faChevronDown} aria-hidden="true" className={`transition-transform motion-reduce:transition-none ${expanded ? "rotate-180" : ""}`} />
                 </button>
             )}
