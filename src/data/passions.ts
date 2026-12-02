@@ -26,7 +26,6 @@ export const runningRecords: readonly RunningRecord[] = [
     { distance: "5 km", km: 5, time: "27:22" },
     { distance: "10 km", km: 10, time: "57:12" },
     { distance: "15 km", km: 15, time: "1:28:14" },
-    { distance: "20 km", km: 20, time: "1:58:25" },
     { distance: "Semi-marathon", shortDistance: "Semi", km: 21.0975, time: "2:05:10" },
 ]
 
