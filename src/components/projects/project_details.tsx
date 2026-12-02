@@ -2,7 +2,7 @@
 
 import type { Ref } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faArrowUpRightFromSquare, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import type { Project } from "@/data/projects";
 
@@ -56,10 +56,18 @@ export default function ProjectDetails({ project, ref }: ProjectDetailsProps) {
                             </section>
                         )}
 
-                        <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-auto">
-                            <FontAwesomeIcon icon={faGithub} />
-                            Voir le code sur GitHub
-                        </a>
+                        <div className="mt-auto flex flex-col gap-3">
+                            {project.demo && (
+                                <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                                    <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                                    Voir le site
+                                </a>
+                            )}
+                            <a href={project.link} target="_blank" rel="noopener noreferrer" className={`btn ${project.demo ? "btn-outline btn-primary" : "btn-primary"}`}>
+                                <FontAwesomeIcon icon={faGithub} />
+                                Voir le code sur GitHub
+                            </a>
+                        </div>
                     </>
                 )}
             </div>

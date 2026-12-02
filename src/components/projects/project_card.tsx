@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 
+const linkClass = "pointer-events-none inline-block text-lg sm:text-xl font-bold text-white underline-offset-4 hover:underline focus-visible:underline group-hover:pointer-events-auto group-has-focus-visible:pointer-events-auto group-data-[open=true]:pointer-events-auto"
+
 type ProjectCardProps = {
     project: Project;
     onOpenDetails: () => void;
@@ -11,7 +13,7 @@ type ProjectCardProps = {
 }
 
 export default function ProjectCard({project, onOpenDetails, delay = 0}: ProjectCardProps) {
-    const {title, img, link, description, stack} = project
+    const {title, img, link, demo, description, stack} = project
     const ref = useRef<HTMLDivElement>(null)
     const [visible, setVisible] = useState(false)
     const [open, setOpen] = useState(false)
@@ -90,14 +92,16 @@ export default function ProjectCard({project, onOpenDetails, delay = 0}: Project
                                 ))}
                             </ul>
                         )}
-                        <a
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="pointer-events-none inline-block text-lg sm:text-xl font-bold text-white underline-offset-4 hover:underline focus-visible:underline group-hover:pointer-events-auto group-has-focus-visible:pointer-events-auto group-data-[open=true]:pointer-events-auto"
-                        >
-                            Voir sur GitHub<span className="sr-only"> : {title}</span>
-                        </a>
+                        <div className="flex flex-wrap gap-x-6 gap-y-2">
+                            {demo && (
+                                <a href={demo} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                    Voir le site<span className="sr-only"> : {title}</span>
+                                </a>
+                            )}
+                            <a href={link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                                Voir sur GitHub<span className="sr-only"> : {title}</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
