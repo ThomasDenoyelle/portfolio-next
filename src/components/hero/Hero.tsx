@@ -1,11 +1,9 @@
 import Image from "next/image"
+import Link from "next/link"
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
 import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
-import {faEnvelope, faFileArrowDown, faLocationDot} from "@fortawesome/free-solid-svg-icons";
+import {faEnvelope, faFileLines, faLocationDot} from "@fortawesome/free-solid-svg-icons";
 
-/**
- * Page de présentation de mon portfolio
- */
 export default function Hero(){
     return (
         <section className="hero min-h-screen scroll-mt-24" id="presentation" aria-labelledby="presentation-title">
@@ -33,10 +31,10 @@ export default function Hero(){
                         </span>
                     </p>
                     <div className="flex flex-wrap justify-center lg:justify-start gap-4 pt-6">
-                        <a href="/profil/CV_Denoyelle_Thomas.pdf" download className="btn btn-primary btn-lg">
-                            <FontAwesomeIcon icon={faFileArrowDown} />
-                            Télécharger mon CV
-                        </a>
+                        <Link href="/cv" className="btn btn-primary btn-lg">
+                            <FontAwesomeIcon icon={faFileLines} />
+                            Voir mon CV
+                        </Link>
                         <a href="#contact" className="btn btn-outline btn-primary btn-lg">
                             <FontAwesomeIcon icon={faEnvelope} />
                             Me contacter
