@@ -6,10 +6,11 @@ import type { Project } from "@/data/projects";
 
 type ProjectCardProps = {
     project: Project;
+    onOpenDetails: () => void;
     delay?: number;
 }
 
-export default function ProjectCard({project, delay = 0}: ProjectCardProps) {
+export default function ProjectCard({project, onOpenDetails, delay = 0}: ProjectCardProps) {
     const {title, img, link, description, stack} = project
     const ref = useRef<HTMLDivElement>(null)
     const [visible, setVisible] = useState(false)
@@ -40,10 +41,18 @@ export default function ProjectCard({project, delay = 0}: ProjectCardProps) {
             className={`card h-full shadow-lg rounded-lg bg-base-100/60 overflow-hidden transition-all duration-700 ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-x-0 ${
                 visible ? "opacity-100 translate-x-0" : "opacity-0 translate-x-16"
             }`}>
-            <div className="card-body p-6">
+            <div className="card-body p-6 flex-row flex-wrap items-center justify-between gap-3">
                 <h3 className="card-title font-poppins text-3xl">
                     {title}
                 </h3>
+                <button
+                    type="button"
+                    onClick={onOpenDetails}
+                    aria-haspopup="dialog"
+                    className="btn btn-outline btn-primary btn-sm"
+                >
+                    En savoir plus<span className="sr-only"> sur {title}</span>
+                </button>
             </div>
             <div data-open={open} className="group relative w-full border-t border-primary/10">
                 <div className="relative aspect-[1600/1047] overflow-hidden">
