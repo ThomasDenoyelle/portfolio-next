@@ -1,7 +1,7 @@
 import {FontAwesomeIcon} from "@fortawesome/react-fontawesome";
-import {faEnvelope} from "@fortawesome/free-solid-svg-icons";
 import {faGithub, faLinkedin} from "@fortawesome/free-brands-svg-icons";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { CopyEmailButton, MailButton } from "@/components/contact/email_buttons";
 
 export default function Contact() {
     return (
@@ -17,9 +17,7 @@ export default function Contact() {
                 </p>
 
                 <div className="grid grid-flow-col gap-4">
-                    <a href="mailto:thom84.1206@gmail.com" aria-label="M'envoyer un e-mail">
-                        <FontAwesomeIcon icon={faEnvelope} className="text-4xl" />
-                    </a>
+                    <MailButton className="text-4xl" />
                     <a href="https://www.linkedin.com/in/thomas-denoyelle-2198a42b9/" target="_blank" rel="noopener noreferrer" aria-label="Mon profil LinkedIn">
                         <FontAwesomeIcon icon={faLinkedin} className="text-4xl" />
                     </a>
@@ -27,6 +25,7 @@ export default function Contact() {
                         <FontAwesomeIcon icon={faGithub} className="text-4xl" />
                     </a>
                 </div>
+                <CopyEmailButton />
             </div>
         </section>
     )
