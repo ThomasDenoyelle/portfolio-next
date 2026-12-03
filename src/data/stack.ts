@@ -27,7 +27,7 @@ export type StackCategory = {
 
 export const stackCategories: readonly StackCategory[] = [
     {
-        title: { fr: "Front-End", en: "Front-End" },
+        title: { fr: "Front-End", en: "Front-End", ja: "フロントエンド" },
         items: [
             { name: "HTML", icon: faHtml5 },
             { name: "CSS", icon: faCss3 },
@@ -44,7 +44,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: { fr: "Back-End", en: "Back-End" },
+        title: { fr: "Back-End", en: "Back-End", ja: "バックエンド" },
         items: [
             { name: "PHP", icon: faPhp },
             { name: "Symfony", icon: faSymfony },
@@ -55,7 +55,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: { fr: "Outils", en: "Tools" },
+        title: { fr: "Outils", en: "Tools", ja: "ツール" },
         items: [
             { name: "Docker", icon: faDocker },
             { name: "GitHub", icon: faGithub },
@@ -67,7 +67,7 @@ export const stackCategories: readonly StackCategory[] = [
         ],
     },
     {
-        title: { fr: "Base de données", en: "Databases" },
+        title: { fr: "Base de données", en: "Databases", ja: "データベース" },
         items: [
             { name: "SQL", icon: faTable },
             { name: "MySQL / PostgreSQL", icon: faDatabase },

@@ -1,4 +1,4 @@
-export const locales = ["fr", "en"] as const
+export const locales = ["fr", "en", "ja"] as const
 
 export type Locale = (typeof locales)[number]
 
@@ -12,7 +12,7 @@ export function hasLocale(value: string): value is Locale {
 export type Localized<T = string> = Record<Locale, T>
 
 export function same<T>(value: T): Localized<T> {
-    return { fr: value, en: value }
+    return { fr: value, en: value, ja: value }
 }
 
 export function localizedPath(locale: Locale, path: string = "/"): string {
@@ -20,16 +20,14 @@ export function localizedPath(locale: Locale, path: string = "/"): string {
     return path === "/" ? `/${locale}` : `/${locale}${path}`
 }
 
-export function otherLocale(locale: Locale): Locale {
-    return locale === "fr" ? "en" : "fr"
-}
-
 export const regionalLocales: Record<Locale, string> = {
     fr: "fr_FR",
     en: "en_US",
+    ja: "ja_JP",
 }
 
 export const dateLocales: Record<Locale, string> = {
     fr: "fr-FR",
     en: "en-GB",
+    ja: "ja-JP",
 }

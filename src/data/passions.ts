@@ -26,13 +26,13 @@ export type Passion = {
 const FIVE_K = same("5 km")
 const TEN_K = same("10 km")
 const FIFTEEN_K = same("15 km")
-const HALF_MARATHON: Localized = { fr: "Semi-marathon", en: "Half marathon" }
+const HALF_MARATHON: Localized = { fr: "Semi-marathon", en: "Half marathon", ja: "ハーフマラソン" }
 
 export const runningRecords: readonly RunningRecord[] = [
     { distance: FIVE_K, km: 5, time: "27:22" },
     { distance: TEN_K, km: 10, time: "57:12" },
     { distance: FIFTEEN_K, km: 15, time: "1:28:14" },
-    { distance: HALF_MARATHON, shortDistance: { fr: "Semi", en: "Half" }, km: 21.0975, time: "2:05:10" },
+    { distance: HALF_MARATHON, shortDistance: { fr: "Semi", en: "Half", ja: "ハーフ" }, km: 21.0975, time: "2:05:10" },
 ]
 
 export const races: readonly Race[] = [
@@ -48,7 +48,7 @@ export const races: readonly Race[] = [
 ]
 
 export const otherPassions: readonly Passion[] = [
-    { name: same("Tennis"), icon: faTennisBall },
-    { name: { fr: "Randonnée", en: "Hiking" }, icon: faPersonHiking },
-    { name: { fr: "Ping-pong", en: "Table tennis" }, icon: faTableTennisPaddleBall },
+    { name: { fr: "Tennis", en: "Tennis", ja: "テニス" }, icon: faTennisBall },
+    { name: { fr: "Randonnée", en: "Hiking", ja: "ハイキング" }, icon: faPersonHiking },
+    { name: { fr: "Ping-pong", en: "Table tennis", ja: "卓球" }, icon: faTableTennisPaddleBall },
 ]
