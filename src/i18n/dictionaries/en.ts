@@ -12,7 +12,8 @@ export const en: Dictionary = {
     },
     language: {
         short: "EN",
-        name: "English version",
+        name: "English",
+        choose: "Choose language",
     },
     theme: {
         toDark: "Switch to dark theme",

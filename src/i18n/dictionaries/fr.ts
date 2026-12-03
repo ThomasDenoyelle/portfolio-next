@@ -10,7 +10,8 @@ export const fr = {
     },
     language: {
         short: "FR",
-        name: "Version française",
+        name: "Français",
+        choose: "Choisir la langue",
     },
     theme: {
         toDark: "Passer au thème sombre",
