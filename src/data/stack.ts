@@ -1,7 +1,7 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
 import {
     faAngular,
-    faBootstrap, faCss3,
+    faBootstrap, faClaude, faCss3,
     faDocker,
     faFlutter,
     faGithub, faGitlab, faGolang, faHtml5, faJs,
@@ -10,9 +10,11 @@ import {
     faTailwindCss,
     faTypescript
 } from "@fortawesome/free-brands-svg-icons";
-import { faDatabase, faSpider, faTable } from "@fortawesome/free-solid-svg-icons";
+import {
+    faChartColumn, faDatabase, faLaptopCode, faRoute, faScrewdriverWrench, faServer, faSpider, faTable
+} from "@fortawesome/free-solid-svg-icons";
 import type { Localized } from "@/i18n/config";
-import { faDaisyui, faDart, faDoctrine, faHono, faPhpstorm, faVscode } from "@/components/stack/brand_icons";
+import { faDaisyui, faDart, faDoctrine, faHono, faMongodb, faPhpstorm, faPrisma, faVscode, faWebgl } from "@/components/stack/brand_icons";
 
 export type StackItem = {
     name: string;
@@ -22,12 +24,14 @@ export type StackItem = {
 
 export type StackCategory = {
     title: Localized;
+    icon: IconDefinition;
     items: readonly StackItem[];
 }
 
 export const stackCategories: readonly StackCategory[] = [
     {
         title: { fr: "Front-End", en: "Front-End", ja: "フロントエンド" },
+        icon: faLaptopCode,
         items: [
             { name: "HTML", icon: faHtml5 },
             { name: "CSS", icon: faCss3 },
@@ -41,10 +45,12 @@ export const stackCategories: readonly StackCategory[] = [
             { name: "DaisyUI", icon: faDaisyui },
             { name: "Angular", icon: faAngular, learning: true },
             { name: "Svelte", icon: faSvelte, learning: true },
+            { name: "WebGL", icon: faWebgl, learning: true },
         ],
     },
     {
         title: { fr: "Back-End", en: "Back-End", ja: "バックエンド" },
+        icon: faServer,
         items: [
             { name: "PHP", icon: faPhp },
             { name: "Symfony", icon: faSymfony },
@@ -52,10 +58,12 @@ export const stackCategories: readonly StackCategory[] = [
             { name: "Node.js", icon: faNodeJs },
             { name: "Hono", icon: faHono },
             { name: "Go", icon: faGolang, learning: true },
+            { name: "Chi", icon: faRoute, learning: true },
         ],
     },
     {
         title: { fr: "Outils", en: "Tools", ja: "ツール" },
+        icon: faScrewdriverWrench,
         items: [
             { name: "Docker", icon: faDocker },
             { name: "GitHub", icon: faGithub },
@@ -64,14 +72,19 @@ export const stackCategories: readonly StackCategory[] = [
             { name: "VS Code", icon: faVscode },
             { name: "PhpStorm", icon: faPhpstorm },
             { name: "Slack", icon: faSlack },
+            { name: "Claude Code", icon: faClaude },
+            { name: "Power BI", icon: faChartColumn, learning: true },
         ],
     },
     {
         title: { fr: "Base de données", en: "Databases", ja: "データベース" },
+        icon: faDatabase,
         items: [
             { name: "SQL", icon: faTable },
             { name: "MySQL / PostgreSQL", icon: faDatabase },
             { name: "Doctrine", icon: faDoctrine },
+            { name: "Prisma", icon: faPrisma },
+            { name: "MongoDB", icon: faMongodb, learning: true },
         ],
     },
 ]
