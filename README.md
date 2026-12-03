@@ -24,7 +24,7 @@ Il présente mon parcours, mes projets et ma stack technique, et permet de tél�
 ## Fonctionnalités
 
 - Page d’accueil (présentation, parcours, projets, stack technique, passions, contact) et CV interactif sur `/cv`.
-- Site bilingue : français sur `/` et `/cv`, anglais sur `/en` et `/en/cv`, avec un bouton FR / EN.
+- Site en trois langues : français sur `/` et `/cv`, anglais sur `/en` et `/en/cv`, japonais sur `/ja` et `/ja/cv`, avec un menu déroulant de langue qui garde la page courante. La police Noto Sans JP n’est utilisée (donc téléchargée) que sur `/ja`.
 - Cartes projets : description et badges de stack au survol sur ordinateur, à l'appui sur mobile, au focus au clavier.
 - Stack technique avec deux niveaux : maîtrisé / en apprentissage.
 - Métadonnées SEO, image Open Graph générée, `sitemap.xml` et `robots.txt`.
@@ -58,7 +58,7 @@ public/
 ## Choix techniques
 
 - **Données séparées de l'affichage** : les projets et la stack sont décrits dans `src/data/` avec des types TypeScript, puis rendus avec `.map()`. Ajouter un projet ne demande pas de toucher au JSX, et un champ oublié est signalé à la compilation.
-- **Traduction sans librairie** : les textes de l’interface sont dans `src/i18n/dictionaries/`, ceux des données dans `src/data/` sous la forme `{ fr, en }`. Les types (`Dictionary`, `Localized`) font échouer le build si une traduction manque. Les pages sont générées statiquement pour chaque langue (`generateStaticParams`).
+- **Traduction sans librairie** : les textes de l’interface sont dans `src/i18n/dictionaries/`, ceux des données dans `src/data/` sous la forme `{ fr, en, ja }`. Les types (`Dictionary`, `Localized`) font échouer le build si une traduction manque. Les pages sont générées statiquement pour chaque langue (`generateStaticParams`).
 - **Server Components par défaut** : seuls les composants qui ont besoin d'état ou du navigateur (animations à l'apparition, bascule des cartes projets, copie de l'e-mail) sont des Client Components.
 - **Images optimisées** : sources en WebP redimensionnées à la taille réellement affichée (×2 pour les écrans haute densité), servies par `next/image`.
 - **Accessibilité** : navigation complète au clavier, `aria-expanded` sur les cartes projets, textes réservés aux lecteurs d'écran, animations désactivées avec `prefers-reduced-motion`.
