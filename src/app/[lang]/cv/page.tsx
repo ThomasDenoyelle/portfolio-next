@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Anton, Montserrat } from "next/font/google";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -17,6 +18,10 @@ import { alternatesFor, openGraphLocales } from "@/i18n/metadata";
 
 const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-cv-display" })
 const montserrat = Montserrat({ weight: ["500", "700"], subsets: ["latin"], variable: "--font-cv-heading" })
+
+const japaneseCvFonts = {
+    "--font-cv-heading": `${montserrat.style.fontFamily}, var(--font-jp), sans-serif`,
+} as CSSProperties
 
 export async function generateMetadata({ params }: { params: LangParams }): Promise<Metadata> {
     const locale = await getLocale(params)
@@ -59,7 +64,10 @@ export default async function CvPage({ params }: { params: LangParams }) {
                 </div>
             </nav>
 
-            <main className={`${anton.variable} ${montserrat.variable} px-0 pb-12 sm:px-4 print:p-0`}>
+            <main
+                className={`${anton.variable} ${montserrat.variable} px-0 pb-12 sm:px-4 print:p-0`}
+                style={locale === "ja" ? japaneseCvFonts : undefined}
+            >
                 <p className="px-4 pb-4 text-center text-sm text-base-content/70 print:hidden">
                     {cv.hint}
                 </p>
