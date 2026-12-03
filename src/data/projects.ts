@@ -7,6 +7,7 @@ export type Project = {
     demo?: string;
     linkLabel?: Localized;
     links?: readonly ProjectLink[];
+    video?: ProjectVideo;
     description: Localized;
     stack: readonly string[];
     details: ProjectDetails;
@@ -15,6 +16,12 @@ export type Project = {
 export type ProjectLink = {
     label: Localized;
     href: string;
+}
+
+export type ProjectVideo = {
+    src: string;
+    poster: string;
+    label: Localized;
 }
 
 export type ProjectDetails = {
@@ -141,6 +148,14 @@ export const universityProjects: readonly Project[] = [
         links: [
             { label: { fr: "Code du front (React)", en: "Front-end code (React)" }, href: "https://github.com/ThomasDenoyelle/Goofy-Hunt-Front" },
         ],
+        video: {
+            src: "/projects/goofy_hunt_demo.mp4",
+            poster: "/projects/goofy_hunt_demo_poster.webp",
+            label: {
+                fr: "Démo de Goofy Hunt : inscription, création d’une chasse et de ses énigmes, puis partie en équipe sur la version mobile",
+                en: "Goofy Hunt demo: sign-up, creating a hunt and its riddles, then playing as a team on the mobile version",
+            },
+        },
         description: {
             fr: "Application web de gestion de chasses au trésor, avec une partie conception et une partie jeu",
             en: "Web app to manage treasure hunts, with a design side and a game side",
