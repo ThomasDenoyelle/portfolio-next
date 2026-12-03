@@ -5,7 +5,8 @@ import "@fortawesome/fontawesome-svg-core/styles.css"
 config.autoAddCss = false
 
 import { Nunito, Poppins } from 'next/font/google'
-import React from "react";
+import localFont from "next/font/local";
+import React, { type CSSProperties } from "react";
 import { localizedPath, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/get_dictionary";
 import { getLocale, type LangParams } from "@/i18n/params";
@@ -22,6 +23,20 @@ const poppins = Poppins({
   subsets: ["latin"],
   variable: "--font-poppins"
 })
+
+const notoSansJp = localFont({
+  src: "../../fonts/noto-sans-jp-subset.woff2",
+  weight: "400 900",
+  variable: "--font-jp",
+  display: "swap",
+  preload: false,
+  adjustFontFallback: false,
+})
+
+const japaneseFonts = {
+  "--font-nunito": `${nunito.style.fontFamily}, var(--font-jp), sans-serif`,
+  "--font-poppins": `${poppins.style.fontFamily}, var(--font-jp), sans-serif`,
+} as CSSProperties
 
 const siteUrl = "https://thomasdenoyelle.dev"
 
@@ -73,12 +88,14 @@ export default async function RootLayout({
   params: LangParams;
 }>) {
   const locale = await getLocale(params)
+  const isJapanese = locale === "ja"
 
   return (
       <html
           lang={locale}
           suppressHydrationWarning
-          className={`${nunito.variable} ${poppins.variable} h-full antialiased scroll-smooth`}
+          className={`${nunito.variable} ${poppins.variable} ${isJapanese ? notoSansJp.variable : ""} h-full antialiased scroll-smooth`}
+          style={isJapanese ? japaneseFonts : undefined}
       >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
