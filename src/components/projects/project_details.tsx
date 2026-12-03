@@ -17,7 +17,12 @@ type ProjectDetailsProps = {
 
 export default function ProjectDetails({ project, locale, labels, ref }: ProjectDetailsProps) {
     return (
-        <dialog ref={ref} className="modal modal-end" aria-labelledby="project-details-title">
+        <dialog
+            ref={ref}
+            className="modal modal-end"
+            aria-labelledby="project-details-title"
+            onClose={(event) => event.currentTarget.querySelector("video")?.pause()}
+        >
             <div className="modal-box w-full max-w-md sm:max-w-lg flex flex-col gap-6 p-6 sm:p-8">
                 <div className="flex items-start justify-between gap-4">
                     <h2 id="project-details-title" className="font-poppins text-3xl font-bold">
@@ -32,6 +37,20 @@ export default function ProjectDetails({ project, locale, labels, ref }: Project
 
                 {project && (
                     <>
+                        {project.video && (
+                            <video
+                                key={project.video.src}
+                                src={project.video.src}
+                                poster={project.video.poster}
+                                aria-label={project.video.label[locale]}
+                                className="w-full aspect-[1280/804] rounded-box bg-base-200 shadow"
+                                controls
+                                muted
+                                playsInline
+                                preload="none"
+                            />
+                        )}
+
                         {project.details.role && (
                             <p className="badge badge-soft badge-info border-line-accent text-primary">{project.details.role[locale]}</p>
                         )}
